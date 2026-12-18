@@ -1,0 +1,13 @@
+{
+  "name": "pie-ofppt-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PIE × OFPPT - Plateforme de réservation des espaces",
+  "scripts": {
+    "start": "serve .",
+    "dev": "serve ."
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}
