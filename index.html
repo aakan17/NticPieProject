@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0756c9" />
+  <title>PIE × OFPPT — Réservation</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-row">
+        <img src="assets/logo-pie.webp" alt="Logo PIE" class="brand-logo pie-logo" />
+        <span class="brand-x">×</span>
+        <img src="assets/logo-ofppt.webp" alt="Logo OFPPT" class="brand-logo ofppt-logo" />
+      </div>
+      <div class="brand-caption">PLATEFORME DE RÉSERVATION</div>
+      <nav>
+        <a class="nav-link active" href="#accueil"><span>▦</span> Tableau de bord</a>
+        <a class="nav-link" href="#espaces"><span>▤</span> Espaces disponibles</a>
+        <a class="nav-link" href="#mes-demandes"><span>◷</span> Mes réservations</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><strong>Besoin d'aide ?</strong><p>Contactez l'administration de votre établissement.</p></div>
+        <div class="profile"><div class="avatar">U</div><div><strong>Utilisateur</strong><small>Étudiant OFPPT</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="accueil">
+      <header class="topbar">
+        <div><div class="eyebrow">ESPACE ÉTUDIANT</div><h1>Bonjour 👋</h1><p class="muted">Bienvenue sur votre espace de réservation.</p></div>
+        <button class="outline-button" id="showRequests">◷ Mes demandes <span id="requestCount" class="count">0</span></button>
+      </header>
+
+      <section class="welcome-banner">
+        <div class="banner-copy"><span class="banner-tag">PIE × OFPPT</span><h2>Réservez votre espace<br/>en quelques clics.</h2><p>Consultez les espaces disponibles et envoyez votre demande de réservation en ligne.</p><a href="#espaces" class="banner-button">Découvrir les espaces <span>→</span></a></div>
+        <div class="banner-art"><div class="art-circle circle-one"></div><div class="art-circle circle-two"></div><div class="art-building">▥</div></div>
+      </section>
+
+      <section class="section-heading" id="espaces"><div><div class="eyebrow">RÉSERVATION</div><h2>Nos espaces</h2><p class="muted">Choisissez l'espace adapté à votre activité.</p></div><div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Rechercher un espace..." /></div></section>
+      <div class="filter-row"><button class="filter active" data-filter="Tous">Tous</button><button class="filter" data-filter="Salle">Salles</button><button class="filter" data-filter="Réunion">Réunion</button><button class="filter" data-filter="Informatique">Informatique</button></div>
+      <section class="room-grid" id="roomGrid"></section>
+
+      <section class="requests-section" id="mes-demandes"><div class="section-heading compact"><div><div class="eyebrow">SUIVI</div><h2>Mes dernières demandes</h2></div></div><div id="requestsList" class="requests-list"><div class="empty-state">Aucune demande pour le moment. Choisissez un espace pour commencer.</div></div></section>
+      <footer>© 2026 PIE × OFPPT · Plateforme de réservation des espaces</footer>
+    </main>
+  </div>
+
+  <dialog id="bookingDialog" class="booking-dialog">
+    <form id="bookingForm" method="dialog">
+      <div class="dialog-top"><div><div class="eyebrow">NOUVELLE DEMANDE</div><h2>Réserver un espace</h2></div><button type="button" class="close-button" id="closeDialog">×</button></div>
+      <p class="muted" id="selectedRoomLabel"></p>
+      <input type="hidden" id="selectedRoom" />
+      <label>Votre nom<input id="studentName" required placeholder="Nom et prénom" /></label>
+      <div class="form-two"><label>Date souhaitée<input id="bookingDate" type="date" required /></label><label>Heure souhaitée<input id="bookingTime" type="time" required /></label></div>
+      <label>Motif de réservation<textarea id="bookingReason" required rows="3" placeholder="Ex. : réunion de projet PIE..."></textarea></label>
+      <button class="primary-button full" type="submit">Envoyer la demande <span>→</span></button>
+      <p class="form-note">Votre demande sera enregistrée avec le statut « En attente ».</p>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
